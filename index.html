@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no"
+    />
+    <meta name="theme-color" content="#071612" />
+    <meta
+      name="description"
+      content="可直接游玩的无限注德州扑克：2–10 人、完整下注轮、边池、摊牌与中文牌局日志。"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="德州牌桌" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'"
+    />
+    <title>德州牌桌 · 无限注德州扑克</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
+    <link rel="apple-touch-icon" href="assets/icon-180.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="ambient" aria-hidden="true">
+      <span class="ambient-glow ambient-glow-a"></span>
+      <span class="ambient-glow ambient-glow-b"></span>
+      <span class="grain"></span>
+    </div>
+
+    <div class="app" id="app">
+      <header class="topbar">
+        <div class="brand" aria-label="德州牌桌">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" role="img">
+              <path
+                d="M24 6c-5.4 7.2-13.2 12.4-13.2 20.1 0 4.9 3.8 8.3 8.2 8.3 2.3 0 4.3-.9 5.8-2.5-.5 3.3-2.3 6.2-5.2 8.1h8.8c-2.9-1.9-4.7-4.8-5.2-8.1 1.5 1.6 3.5 2.5 5.8 2.5 4.4 0 8.2-3.4 8.2-8.3C37.2 18.4 29.4 13.2 24 6Z"
+              />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-title">德州牌桌</span>
+            <span class="brand-sub">NO-LIMIT HOLD'EM</span>
+          </span>
+        </div>
+
+        <div class="topbar-center" id="topbar-center" aria-live="polite">
+          <span class="topbar-chip">等待入座</span>
+        </div>
+
+        <nav class="topbar-actions" aria-label="牌桌操作">
+          <button class="icon-button" id="btn-rules" type="button" title="规则说明">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5V5.5Zm2.5.5a.5.5 0 0 0-.5.5v11.3c.6-.2 1.3-.3 2-.3H18V6H6.5Z"
+              />
+              <path d="M8 9h7v1.5H8V9Zm0 3h5v1.5H8V12Z" />
+            </svg>
+            <span>规则</span>
+          </button>
+          <button class="icon-button" id="btn-settings" type="button" title="牌桌设置">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M4 6h10v1.7H4V6Zm14.8 0H21v1.7h-2.2V6ZM4 11.2h2.2v1.7H4v-1.7Zm7 0h10v1.7H11v-1.7ZM4 16.3h10v1.7H4v-1.7Zm14.8 0H21v1.7h-2.2v-1.7Z"
+              />
+            </svg>
+            <span>设置</span>
+          </button>
+          <button
+            class="icon-button icon-button-mobile-log"
+            id="btn-log-mobile"
+            type="button"
+            title="牌局日志"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 5h2v2H4V5Zm4 0h12v2H8V5ZM4 11h2v2H4v-2Zm4 0h12v2H8v-2ZM4 17h2v2H4v-2Zm4 0h9v2H8v-2Z" />
+            </svg>
+            <span>日志</span>
+          </button>
+        </nav>
+      </header>
+
+      <main class="main">
+        <section class="table-panel" aria-label="牌桌">
+          <div class="felt-wrap">
+            <div class="felt" id="felt">
+              <div class="felt-rail" aria-hidden="true"></div>
+              <div class="felt-inner">
+                <div class="felt-watermark" aria-hidden="true">
+                  <span class="watermark-spade">♠</span>
+                  <span class="watermark-text">TEXAS HOLD'EM</span>
+                </div>
+
+                <div class="seats-layer" id="seats-layer"></div>
+
+                <div class="board-area" id="board-area">
+                  <div class="pot-line">
+                    <span class="pot-label">底池</span>
+                    <strong class="pot-value" id="pot-value">0</strong>
+                    <span class="pot-sub" id="pot-sub">等待开局</span>
+                  </div>
+                  <div class="community" id="community" aria-label="公共牌"></div>
+                  <div class="board-meta">
+                    <span class="street-badge" id="street-badge">未开局</span>
+                    <span class="board-note" id="board-note"></span>
+                  </div>
+                </div>
+
+                <div class="table-banner" id="table-banner" role="status" aria-live="polite"></div>
+              </div>
+            </div>
+          </div>
+
+          <section class="action-dock" id="action-dock" aria-label="行动面板" aria-live="polite">
+            <div class="dock-empty">
+              <span class="dock-kicker">准备入座</span>
+              <p>配置玩家与盲注，开始你的第一手牌。</p>
+              <button class="btn btn-primary" type="button" data-action="open-setup">开始游戏</button>
+            </div>
+          </section>
+        </section>
+
+        <aside class="log-panel" id="log-panel" aria-label="牌局日志">
+          <div class="log-head">
+            <div>
+              <span class="log-kicker">HAND HISTORY</span>
+              <h2>牌局日志</h2>
+            </div>
+            <span class="live-dot" title="实时更新"><i></i>实时</span>
+            <button class="log-close" id="btn-log-close" type="button" aria-label="关闭牌局日志">×</button>
+          </div>
+          <div class="log-list" id="log-list" role="log" aria-live="polite">
+            <div class="log-placeholder">
+              <span class="log-placeholder-icon">♠</span>
+              <p>牌局开始后，发牌、下注、边池与摊牌结果会实时记录在这里。</p>
+            </div>
+          </div>
+          <div class="log-foot">
+            <span>无限注 · 标准盲注轮转</span>
+            <span id="log-hand-count">第 0 局</span>
+          </div>
+        </aside>
+      </main>
+
+      <button class="log-fab" id="log-fab" type="button" aria-label="打开牌局日志">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 5h16v2H4V5Zm0 6h16v2H4v-2Zm0 6h10v2H4v-2Z" />
+        </svg>
+        <span>日志</span>
+      </button>
+      <div class="log-backdrop" id="log-backdrop" aria-hidden="true"></div>
+    </div>
+
+    <div id="modal-root"></div>
+    <div id="toast-root" class="toast-root" aria-live="assertive" aria-atomic="true"></div>
+    <div id="screen-reader-status" class="sr-only" aria-live="polite"></div>
+
+    <noscript>
+      <div class="noscript">本游戏需要启用 JavaScript 才能运行。</div>
+    </noscript>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
